@@ -1,0 +1,27 @@
+name: Download MI-GAN Model
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  download-model:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download migan_pipeline_v2.onnx from HuggingFace
+        run: |
+          curl -L -o migan_pipeline_v2.onnx \
+            "https://huggingface.co/andraniksargsyan/migan/resolve/main/migan_pipeline_v2.onnx"
+          ls -lh migan_pipeline_v2.onnx
+
+      - name: Upload to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: models
+          name: AI Models
+          files: migan_pipeline_v2.onnx
+          generate_release_notes: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
